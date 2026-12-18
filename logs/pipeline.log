@@ -1,0 +1,124 @@
+===== Fri 12/18/2026 19:01:18.10 ===== 
+Added 25 new orders, cancelled 5 old orders.
+Source orders now: 1550
+
+=== Load new data into raw ===
+Watermark before: 2026-12-18 14:51:01
+Loaded 30 changed/new orders (batch e6ae5055).
+Watermark after: 2026-12-18 19:01:19
+raw.orders: 1550 rows
+raw.order_lines: 3131 rows
+
+=== Build silver and gold (dbt run) ===
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+14:01:26  Running with dbt=1.12.8
+14:01:27  Registered adapter: duckdb=1.12.0
+14:01:29  Found 11 models, 30 data tests, 4 sources, 531 macros
+14:01:29  
+14:01:29  Concurrency: 1 threads (target='dev')
+14:01:29  
+14:01:29  1 of 11 START sql table model gold.dim_date .................................... [RUN]
+14:01:29  1 of 11 OK created sql table model gold.dim_date ............................... [OK 1461 in 0.46s]
+14:01:29  2 of 11 START sql table model silver.silver_customers .......................... [RUN]
+14:01:30  2 of 11 OK created sql table model silver.silver_customers ..................... [OK 200 in 0.08s]
+14:01:30  3 of 11 START sql table model silver.silver_order_lines ........................ [RUN]
+14:01:30  3 of 11 OK created sql table model silver.silver_order_lines ................... [OK 3131 in 0.07s]
+14:01:30  4 of 11 START sql table model silver.silver_orders ............................. [RUN]
+14:01:30  4 of 11 OK created sql table model silver.silver_orders ........................ [OK 1550 in 0.08s]
+14:01:30  5 of 11 START sql table model silver.silver_products ........................... [RUN]
+14:01:30  5 of 11 OK created sql table model silver.silver_products ...................... [OK 6 in 0.06s]
+14:01:30  6 of 11 START sql table model gold.dim_customer ................................ [RUN]
+14:01:30  6 of 11 OK created sql table model gold.dim_customer ........................... [OK 200 in 0.05s]
+14:01:30  7 of 11 START sql table model gold.dim_product ................................. [RUN]
+14:01:30  7 of 11 OK created sql table model gold.dim_product ............................ [OK 6 in 0.06s]
+14:01:30  8 of 11 START sql table model gold.fact_orders ................................. [RUN]
+14:01:30  8 of 11 OK created sql table model gold.fact_orders ............................ [OK 1550 in 0.06s]
+14:01:30  9 of 11 START sql table model gold.fact_order_lines ............................ [RUN]
+14:01:30  9 of 11 OK created sql table model gold.fact_order_lines ....................... [OK 3131 in 0.06s]
+14:01:30  10 of 11 START sql table model gold.vw_sales_monthly ........................... [RUN]
+14:01:30  10 of 11 OK created sql table model gold.vw_sales_monthly ...................... [OK 7 in 0.06s]
+14:01:30  11 of 11 START sql table model gold.vw_top_products ............................ [RUN]
+14:01:30  11 of 11 OK created sql table model gold.vw_top_products ....................... [OK 6 in 0.05s]
+14:01:30  
+14:01:30  Finished running 11 table models in 0 hours 0 minutes and 1.51 seconds (1.51s).
+14:01:30  
+14:01:30  Completed successfully
+14:01:30  
+14:01:30  Done. PASS=11 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=11
+
+=== Check the data (dbt test) ===
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+14:01:37  Running with dbt=1.12.8
+14:01:38  Registered adapter: duckdb=1.12.0
+14:01:39  Found 11 models, 30 data tests, 4 sources, 531 macros
+14:01:39  
+14:01:39  Concurrency: 1 threads (target='dev')
+14:01:39  
+14:01:39  1 of 30 START test accepted_values_silver_orders_status__paid__cancelled ....... [RUN]
+14:01:39  1 of 30 PASS accepted_values_silver_orders_status__paid__cancelled ............. [PASS in 0.10s]
+14:01:39  2 of 30 START test not_null_dim_customer_customer_key .......................... [RUN]
+14:01:39  2 of 30 PASS not_null_dim_customer_customer_key ................................ [PASS in 0.03s]
+14:01:39  3 of 30 START test not_null_dim_date_date_key .................................. [RUN]
+14:01:39  3 of 30 PASS not_null_dim_date_date_key ........................................ [PASS in 0.03s]
+14:01:39  4 of 30 START test not_null_dim_product_product_key ............................ [RUN]
+14:01:39  4 of 30 PASS not_null_dim_product_product_key .................................. [PASS in 0.03s]
+14:01:39  5 of 30 START test not_null_fact_order_lines_line_id ........................... [RUN]
+14:01:39  5 of 30 PASS not_null_fact_order_lines_line_id ................................. [PASS in 0.03s]
+14:01:39  6 of 30 START test not_null_fact_order_lines_product_key ....................... [RUN]
+14:01:39  6 of 30 PASS not_null_fact_order_lines_product_key ............................. [PASS in 0.03s]
+14:01:39  7 of 30 START test not_null_fact_orders_customer_key ........................... [RUN]
+14:01:39  7 of 30 PASS not_null_fact_orders_customer_key ................................. [PASS in 0.03s]
+14:01:39  8 of 30 START test not_null_fact_orders_date_key ............................... [RUN]
+14:01:39  8 of 30 PASS not_null_fact_orders_date_key ..................................... [PASS in 0.03s]
+14:01:39  9 of 30 START test not_null_fact_orders_order_id ............................... [RUN]
+14:01:39  9 of 30 PASS not_null_fact_orders_order_id ..................................... [PASS in 0.03s]
+14:01:39  10 of 30 START test not_null_silver_customers_customer_id ...................... [RUN]
+14:01:40  10 of 30 PASS not_null_silver_customers_customer_id ............................ [PASS in 0.03s]
+14:01:40  11 of 30 START test not_null_silver_customers_email ............................ [RUN]
+14:01:40  11 of 30 PASS not_null_silver_customers_email .................................. [PASS in 0.04s]
+14:01:40  12 of 30 START test not_null_silver_order_lines_line_id ........................ [RUN]
+14:01:40  12 of 30 PASS not_null_silver_order_lines_line_id .............................. [PASS in 0.03s]
+14:01:40  13 of 30 START test not_null_silver_order_lines_order_id ....................... [RUN]
+14:01:40  13 of 30 PASS not_null_silver_order_lines_order_id ............................. [PASS in 0.03s]
+14:01:40  14 of 30 START test not_null_silver_orders_customer_id ......................... [RUN]
+14:01:40  14 of 30 PASS not_null_silver_orders_customer_id ............................... [PASS in 0.04s]
+14:01:40  15 of 30 START test not_null_silver_orders_order_id ............................ [RUN]
+14:01:40  15 of 30 PASS not_null_silver_orders_order_id .................................. [PASS in 0.03s]
+14:01:40  16 of 30 START test not_null_silver_products_product_id ........................ [RUN]
+14:01:40  16 of 30 PASS not_null_silver_products_product_id .............................. [PASS in 0.04s]
+14:01:40  17 of 30 START test relationships_fact_order_lines_product_key__product_key__ref_dim_product_  [RUN]
+14:01:40  17 of 30 PASS relationships_fact_order_lines_product_key__product_key__ref_dim_product_  [PASS in 0.06s]
+14:01:40  18 of 30 START test relationships_fact_orders_customer_key__customer_key__ref_dim_customer_  [RUN]
+14:01:40  18 of 30 PASS relationships_fact_orders_customer_key__customer_key__ref_dim_customer_  [PASS in 0.05s]
+14:01:40  19 of 30 START test relationships_fact_orders_date_key__date_key__ref_dim_date_  [RUN]
+14:01:40  19 of 30 PASS relationships_fact_orders_date_key__date_key__ref_dim_date_ ...... [PASS in 0.05s]
+14:01:40  20 of 30 START test relationships_silver_order_lines_order_id__order_id__ref_silver_orders_  [RUN]
+14:01:40  20 of 30 PASS relationships_silver_order_lines_order_id__order_id__ref_silver_orders_  [PASS in 0.05s]
+14:01:40  21 of 30 START test relationships_silver_orders_customer_id__customer_id__ref_silver_customers_  [RUN]
+14:01:40  21 of 30 PASS relationships_silver_orders_customer_id__customer_id__ref_silver_customers_  [PASS in 0.05s]
+14:01:40  22 of 30 START test unique_dim_customer_customer_key ........................... [RUN]
+14:01:40  22 of 30 PASS unique_dim_customer_customer_key ................................. [PASS in 0.04s]
+14:01:40  23 of 30 START test unique_dim_date_date_key ................................... [RUN]
+14:01:40  23 of 30 PASS unique_dim_date_date_key ......................................... [PASS in 0.04s]
+14:01:40  24 of 30 START test unique_dim_product_product_key ............................. [RUN]
+14:01:40  24 of 30 PASS unique_dim_product_product_key ................................... [PASS in 0.04s]
+14:01:40  25 of 30 START test unique_fact_order_lines_line_id ............................ [RUN]
+14:01:40  25 of 30 PASS unique_fact_order_lines_line_id .................................. [PASS in 0.04s]
+14:01:40  26 of 30 START test unique_fact_orders_order_id ................................ [RUN]
+14:01:40  26 of 30 PASS unique_fact_orders_order_id ...................................... [PASS in 0.03s]
+14:01:40  27 of 30 START test unique_silver_customers_customer_id ........................ [RUN]
+14:01:40  27 of 30 PASS unique_silver_customers_customer_id .............................. [PASS in 0.03s]
+14:01:40  28 of 30 START test unique_silver_order_lines_line_id .......................... [RUN]
+14:01:40  28 of 30 PASS unique_silver_order_lines_line_id ................................ [PASS in 0.03s]
+14:01:40  29 of 30 START test unique_silver_orders_order_id .............................. [RUN]
+14:01:40  29 of 30 PASS unique_silver_orders_order_id .................................... [PASS in 0.03s]
+14:01:40  30 of 30 START test unique_silver_products_product_id .......................... [RUN]
+14:01:40  30 of 30 PASS unique_silver_products_product_id ................................ [PASS in 0.03s]
+14:01:40  
+14:01:40  Finished running 30 data tests in 0 hours 0 minutes and 1.50 seconds (1.50s).
+14:01:41  
+14:01:41  Completed successfully
+14:01:41  
+14:01:41  Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30
+
+Pipeline finished OK in 22.4 seconds.
