@@ -1,0 +1,5 @@
+duckdb
+pandas
+faker
+dbt-duckdb
+streamlit

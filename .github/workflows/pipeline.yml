@@ -1,0 +1,33 @@
+name: Pipeline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install duckdb pandas faker dbt-duckdb
+
+      - name: Generate fake source data and load raw
+        run: |
+          python src/generate_data.py
+          python src/load_raw.py
+
+      - name: Simulate new orders (exercise the incremental load)
+        run: python src/simulate_new_orders.py
+
+      - name: Run the pipeline (incremental load, dbt run, dbt test)
+        run: python src/run_pipeline.py
